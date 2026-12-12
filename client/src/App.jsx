@@ -38,7 +38,7 @@ import BestSellersPage from './pages/BestSellersPage'
 import OffersDealsPage from './pages/OffersDealsPage'
 import FAQsPage from './pages/FAQsPage'
 import StoreContentManagement from './pages/seller/StoreContentManagement'
-import { useAuth, AuthenticateWithRedirectCallback } from '@clerk/clerk-react'
+import { useAuth, AuthenticateWithRedirectCallback } from './lib/auth.jsx'
 
 const App = () => {
   const isSellerPath = useLocation().pathname.includes('seller')

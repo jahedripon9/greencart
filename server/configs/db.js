@@ -7,23 +7,40 @@ const connectDB = async () => {
         return;
     }
 
-    let uri = process.env.MONGODB_URI;
-    if (!uri) {
-        console.warn("MONGODB_URI environment variable is not defined");
-        return;
-    }
+    const isTest = process.env.NODE_ENV === "test";
 
-    if (!uri.includes("greencart")) {
-        if (uri.includes("?")) {
-            uri = uri.replace("?", "/greencart?");
-        } else {
-            uri = uri.endsWith("/") ? `${uri}greencart` : `${uri}/greencart`;
+    let uri;
+    if (isTest) {
+        // Test mode must NEVER touch the production/Atlas database.
+        uri = process.env.MONGODB_TEST_URI;
+        if (!uri) {
+            const error = new Error(
+                "MONGODB_TEST_URI is required when NODE_ENV=test; refusing to fall back to MONGODB_URI"
+            );
+            console.error(error.message);
+            throw error;
+        }
+    } else {
+        uri = process.env.MONGODB_URI;
+        if (!uri) {
+            console.warn("MONGODB_URI environment variable is not defined");
+            return;
+        }
+
+        if (!uri.includes("greencart")) {
+            if (uri.includes("?")) {
+                uri = uri.replace("?", "/greencart?");
+            } else {
+                uri = uri.endsWith("/") ? `${uri}greencart` : `${uri}/greencart`;
+            }
         }
     }
 
+    const dbName = process.env.MONGODB_DB_NAME || "greencart";
+
     if (!cachedPromise) {
         const opts = {
-            dbName: "greencart",
+            dbName,
             serverSelectionTimeoutMS: 5000,
         };
 

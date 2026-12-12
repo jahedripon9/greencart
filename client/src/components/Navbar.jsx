@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { assets } from "../assets/assets.js"
 import { useAppContext } from '../context/AppContext.jsx'
 import toast from 'react-hot-toast'
-import { useAuth } from '@clerk/clerk-react'
+import { useAuth } from '../lib/auth.jsx'
 import CouponTicker from './CouponTicker.jsx'
 
 const Navbar = () => {

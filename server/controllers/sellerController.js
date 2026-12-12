@@ -33,7 +33,7 @@ export const sellerLogin = async (req, res) => {
         const trimmedEmail = email.trim();
 
         // 3. Credential verification: Root Environment Merchant Owner
-        if (password === sellerPassword && trimmedEmail === sellerEmail) {
+        if (password === sellerPassword && trimmedEmail.toLowerCase() === sellerEmail.toLowerCase()) {
             // Fail closed if database is unavailable outside offline test mode
             const isOfflineTest = (process.env.NODE_ENV === 'test' || process.execArgv.some(arg => arg.startsWith('--test'))) &&
                 process.env.NODE_ENV !== 'production';
