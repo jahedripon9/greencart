@@ -14,7 +14,7 @@ const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 export const CLERK_ENABLED =
   typeof PUBLISHABLE_KEY === 'string' &&
   PUBLISHABLE_KEY.startsWith('pk_') &&
-  import.meta.env.VITE_CLERK_ENABLED !== 'true';
+  import.meta.env.VITE_CLERK_ENABLED !== 'false';
 
 export const CLERK_PUBLISHABLE_KEY = CLERK_ENABLED ? PUBLISHABLE_KEY : null;
 
